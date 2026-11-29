@@ -118,7 +118,7 @@ function render(){
     const theme=THEMES[d-1];
     if(m && m.thumb){
       made++;
-      li.innerHTML=`<button class="tile" type="button" data-key="${key}"><span class="shot"><img src="${m.thumb}" alt="${esc(m.title)}" loading="lazy"></span><span class="cap"><span class="day">Day ${d} · ${esc(theme)}</span><span class="ttl">${esc(m.title)}</span></span></button>`;
+      li.innerHTML=`<button class="tile" type="button" data-key="${key}"><span class="shot"><img src="images/${m.thumb}" alt="${esc(m.title)}" loading="lazy"></span><span class="cap"><span class="day">Day ${d} · ${esc(theme)}</span><span class="ttl">${esc(m.title)}</span></span></button>`;
     }else{
       li.className="empty";
       li.innerHTML=`<span class="shot"><span class="num">${d}</span></span><span class="cap"><span class="day">Day ${d} · ${esc(theme)}</span><span class="ttl">${d} November</span></span>`;
@@ -128,7 +128,7 @@ function render(){
   Object.keys(MAPS).filter(k=>k.startsWith("x")).sort().forEach(k=>{
     const m=MAPS[k];
     const li=document.createElement("li");
-    li.innerHTML=`<button class="tile" type="button" data-key="${k}"><span class="shot"><img src="${m.thumb}" alt="${esc(m.title)}" loading="lazy"></span><span class="cap"><span class="day">${esc(m.label||"Extra")}</span><span class="ttl">${esc(m.title)}</span></span></button>`;
+    li.innerHTML=`<button class="tile" type="button" data-key="${k}"><span class="shot"><img src="images/${m.thumb}" alt="${esc(m.title)}" loading="lazy"></span><span class="cap"><span class="day">${esc(m.label||"Extra")}</span><span class="ttl">${esc(m.title)}</span></span></button>`;
     xgrid.appendChild(li);
   });
   document.getElementById("count").textContent=`${made} of 30 maps`;
@@ -145,7 +145,7 @@ function openLightbox(key){
   currentKey=key;
   document.getElementById("lbt").textContent=m.title;
   document.getElementById("lbs").textContent=m.day?`Day ${m.day} · ${THEMES[m.day-1]}`:(m.label||"Extra");
-  const imgs=(m.fulls||[m.thumb]).map(src=>`<img src="${src}" alt="${esc(m.title)}">`).join("");
+  const imgs=(m.fulls||[m.thumb]).map(src=>`<img src="images/${src}" alt="${esc(m.title)}">`).join("");
   document.getElementById("lbbody").innerHTML=`<div class="imgs">${imgs}</div><div class="info"><p>${esc(m.about)}</p><dl>${m.data?`<dt>Data</dt><dd>${esc(m.data)}</dd>`:""}${m.tool?`<dt>Made with</dt><dd>${esc(m.tool)}</dd>`:""}</dl></div>`;
   document.getElementById("lb").showModal();
   document.getElementById("lbbody").scrollTop=0;
