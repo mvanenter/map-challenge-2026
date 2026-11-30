@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>van Enter | GIS &amp; Cartography · #30DayMapChallenge 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#6b7280;--line:#e5e7eb;--tile:#f3f4f6}
+:root[data-theme="dark"]{--bg:#0b0f1a;--ink:#eef0f5;--mute:#9aa3b5;--line:#252c3f;--tile:#131a2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);z-index:10}
+.brand{font-weight:700;font-size:1.25rem;text-decoration:none;color:inherit}
+nav{display:flex;align-items:center;gap:20px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+#mode{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+h1{font-weight:700;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin:48px 0 16px}
+.intro{max-width:none;width:100%;font-size:1.1rem;color:var(--mute)}
+.meta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:28px 0 20px}
+.count{color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.filter.active{background:var(--ink);color:var(--bg)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:36px 24px}
+.tile{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.shot{display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--tile)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{display:flex;flex-direction:column;gap:2px;padding-top:12px}
+.day{color:var(--mute);font-size:.82rem}
+.ttl{font-weight:600;font-size:1.05rem}
+.empty .shot{display:grid;place-content:center}
+.empty .num{font-weight:600;font-size:3.2rem;color:#c9ced6}
+:root[data-theme="dark"] .empty .num{color:#3a4358}
+.extras{margin-top:80px;padding-top:48px;border-top:1px solid var(--line)}
+.extras h2{font-weight:600;font-size:1.6rem;margin:0 0 8px}
+footer{margin-top:80px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{width:min(1280px,96vw);max-height:94vh;border:0;border-radius:12px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.lbhead{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.lb-nav{display:flex;gap:8px}
+.lb-nav button,#close{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+#lbbody{overflow:auto;max-height:calc(94vh - 62px);padding:20px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:32px;align-items:start}
+.imgs{display:grid;gap:16px}
+.imgs img{width:100%;height:auto;display:block;border-radius:6px}
+.info{position:sticky;top:0}
+.info dt{font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;color:var(--mute)}
+.info dd{margin:0 0 16px}
+.info ol{margin:0;padding-inline-start:1.4em}
+.info li+li{margin-top:8px}
+.tile[data-key="30"] .shot img{object-fit:contain}
+@media(max-width:800px){#lbbody{grid-template-columns:1fr}.info{position:static}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="wrap bar">
+  <a class="brand" href="">Melanie van Enter | GIS &amp; Cartography</a>
+  <nav>
+    <a href="">#30DayMapChallenge</a>
+    <a href="https://github.com/mvanenter/" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/melvanenter/" target="_blank">LinkedIn</a>
+    <button id="mode" type="button">Dark mode</button>
+  </nav>
+</header>
+<main class="wrap">
+  <h1>30 Day Map Challenge 2026</h1>
+  <p class="intro">Kia ora 👋 I'm Melanie. One map a day through November, each on the day’s theme from the <a href="https://30daymapchallenge.com" target="_blank">#30DayMapChallenge</a>. The collection spans ArcGIS Pro posters, Google Earth Engine analysis, Blender terrain renders, interactive maps in Three.js and Leaflet, and a paper map made with coffee. Open a map to see how I made it, what I used and where the data came from.</p>
+  <div class="meta-row">
+    <div class="count" id="count">0 of 30 maps</div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="senses">Senses</button>
+      <button class="filter" data-filter="christchurch">Christchurch</button>
+      <button class="filter" data-filter="aotearoa">Aotearoa</button>
+      <button class="filter" data-filter="extras">Extras</button>
+    </div>
+  </div>
+  <ol id="grid" class="grid"></ol>
+  <section class="extras" id="extras">
+    <h2>Extras</h2>
+    <p class="intro">Maps made along the way that didn’t make it into the challenge.</p>
+    <ol id="xgrid" class="grid"></ol>
+  </section>
+</main>
+<footer class="wrap">
+  <span>© 2026 Melanie van Enter</span>
+  <span>Data credits are printed on each map.</span>
+</footer>
+<dialog id="lb">
+  <div class="lbhead">
+    <div><b id="lbt"></b><br><span id="lbs"></span></div>
+    <div class="lb-nav">
+      <button id="prev" type="button">←</button>
+      <button id="next" type="button">→</button>
+      <button id="close" type="button">Close</button>
+    </div>
+  </div>
+  <div id="lbbody"></div>
+</dialog>
+<script>
+const THEMES=["Points","Lines","Polygons","Clusters","Senses: Sight","Vintage","10 minute map","Utopia","Urban-rural","Prompting only","Senses: Sound","Power","Interactions","Borgesian map","Inside out","Collaborative map","Light & dark","NULL","Senses: Smell","Hexagons","OpenStreetMap","Projections","Senses: Taste","Network","Is this a map?","Water","New tool","Senses: Feeling","Raster","Pen & paper"];
+const MAPS={
+  "1":{"title":"Fuelled by flat whites","about":"264 cafes and bakeries mapped across Christchurch, each with a soft glow so the clusters show up.","data":"OpenStreetMap contributors (ODbL), Stats NZ","tool":"ArcGIS Pro","label":"","theme":"Points","day":1,"thumb":"Day2_Points.png","fulls":["Day2_Points.png"],"workflow":["Extracted café and bakery point features from OpenStreetMap for the Christchurch study area.","Styled the 264 locations with a soft glow in ArcGIS Pro so overlapping symbols reveal concentrations."]},
+  "2":{"title":"Which way do the streets point?","about":"Every street in Christchurch coloured by the compass direction it runs: north-south, east-west, NE-SW or NW-SE.","data":"OpenStreetMap contributors (ODbL), Stats NZ","tool":"ArcGIS Pro","label":"","theme":"Lines","day":2,"thumb":"Day1_Lines.png","fulls":["Day1_Lines.png"],"workflow":["Used Christchurch street centre lines and calculated each line’s orientation from its endpoints.","Grouped the bearings into four compass axes and coloured them in ArcGIS Pro. Opposite bearings share a colour."]},
+  "3":{"title":"Ōtautahi Christchurch","about":"A mosaic of 184,921 land parcels across Ōtautahi Christchurch, in a palette inspired by pounamu, kōwhai and Canterbury earth. Inspired by Andrew Douglas-Clifford’s Hamilton map.","data":"LINZ (CC BY 4.0)","tool":"ArcGIS Pro","label":"","theme":"Polygons","day":3,"thumb":"Day3_Polygons.png","fulls":["Day3_Polygons.png"],"workflow":["Selected the LINZ parcel polygons for Ōtautahi Christchurch and kept the individual parcel boundaries.","Applied a palette of pounamu greens, kōwhai yellows and earthy tones in ArcGIS Pro so the parcels read as a mosaic."]},
+  "4":{"title":"Starlink Clusters","about":"3,268 Starlink satellites on a globe. Switch from points to hexagon clusters to see where the constellation bunches together, and colour them by version or height.","data":"Starlink constellation snapshot. 1,566 v1.0, 1,398 v1.5, and 304 unclassified.","tool":"globe.gl","label":"","theme":"Clusters","day":4,"link":"https://mvanenter.github.io/map-challenge-2026/starlink/","thumb":"Day04_Starlink.png","fulls":["Day04_Starlink.png"],"workflow":["Loaded the constellation snapshot into the browser with each satellite’s coordinates, height and version.","Used globe.gl to switch between individual satellites and hexagonal counts, with point colours showing version or altitude."]},
+  "5":{"title":"Flåm Railway Journey","about":"The Flåm Railway in Norway, from Flåm to Berekvam, shown as a 3D ride through the valley. The line is 9.77 km, with stops at Lunden, Håreina and Dalsbotn.","data":"Flåm Railway route and satellite imagery","tool":"Three.js","label":"","theme":"Senses: Sight","day":5,"link":"https://day5of30daysmapchallenge.netlify.app/","thumb":"Day05_Sight.png","fulls":["Day05_Sight.png"],"workflow":["Used the railway alignment and stop locations to build the route from Flåm to Berekvam.","Animated progress along the track in a Three.js scene with imagery for valley context and station markers along the way."]},
+  "6":{"title":"Significant Shipwrecks of the Australian Coast","about":"21 significant shipwrecks off the Australian coast, 1712 to 1943, on an aged parchment chart with seafloor contours. Wreck 20 lies off the chart in the Cocos (Keeling) Islands.","data":"Wreck list: Australian Geographic. Seafloor: GEBCO 2026 Grid","tool":"ArcGIS Pro","label":"","theme":"Vintage","day":6,"thumb":"Day06_Vintage.jpg","fulls":["Day06_Vintage.jpg"],"workflow":["Mapped and numbered the wreck locations from the historical list and added seafloor contours from GEBCO.","Built a parchment-style chart in ArcGIS Pro, with bathymetry behind the wreck symbols and an off-chart note for the Cocos (Keeling) Islands."]},
+  "7":{"title":"Lakes, Bays and Mounts of Aotearoa","about":"Lakes, bays and mounts across Aotearoa, shown as points coloured by feature type.","data":"LINZ NZ Place Names (NZGB)","tool":"ArcGIS Pro","label":"","theme":"10 minute map","day":7,"thumb":"Day07_TenMinutes.png","fulls":["Day07_TenMinutes.png"],"workflow":["Filtered the LINZ place-name records to lakes, bays and mounts.","Used three point colours in ArcGIS Pro so readers can compare the distribution of the feature types across Aotearoa."]},
+  "8":{"title":"Wildlife Corridor Utopia","about":"What if every large protected area were joined to its neighbours? 3,083 separate protected areas become 207 connected habitats. Corridors link each area to its two nearest neighbours within 400 km, and are an idea, not surveyed routes.","data":"UNEP-WCMC and IUCN, Protected Planet, World Database on Protected Areas (Nov 2026). Land: Natural Earth. Areas of 500 km² or more, merged where they touch.","tool":"","label":"","theme":"Utopia","day":8,"thumb":"Day8_Utopia.png","fulls":["Day8_Utopia.png"],"workflow":["Filtered the protected areas to 500 km² or larger and merged areas that touch.","Linked each area to up to two neighbours within 400 km, then grouped areas connected by those links to show the hypothetical habitat network."]},
+  "9":{"title":"Ewe vs. Us","about":"Sheep per person by region, from under 1 in the north to 29 in Southland, drawn as a playful poster.","data":"Stats NZ (population), Stats NZ Infoshare (total sheep)","tool":"ArcGIS Pro","label":"","theme":"Urban-rural","day":9,"thumb":"Day09_Rural-Urban.png","fulls":["Day09_Rural-Urban.png"],"workflow":["Joined regional sheep counts and population totals, then divided sheep by people for each region.","Designed the ArcGIS Pro layout around that ratio so regions with different populations can be compared on the same basis."]},
+  "10":{"title":"Christchurch Pulse","about":"An animated pulse map of Ōtautahi Christchurch. Buses travel along real Metro route shapes, and a heart beats at the city centre. The page was made by prompting, not by writing the map code by hand. The buses show where the routes run. They are not live positions.","data":"Christchurch City Council urban extent, street centre lines and bus stops. Environment Canterbury bus route directions. Esri World Dark Gray basemap.","tool":"Leaflet, written by prompting","label":"","theme":"Prompting only","day":10,"link":"https://mvanenter.github.io/Day10mapchallenge_christchurch-pulse/","thumb":"Day10_Prompting.png","fulls":["Day10_Prompting.png"],"workflow":["Used prompts to assemble council layers and directional Metro route shapes in a Leaflet map.","Animated markers along those geometry paths and added a pulsing heart in the city centre."]},
+  "11":{"title":"12 Bird Species and Their Sounds","about":"Twelve bird species heard in a Canterbury garden, with call spellings, photos and world range maps. Based on 10 ten-minute counts from 20 October 2026. Click on the link below to see the interactive dashboard","data":"Merlin Sound ID counts. Photos: Wikipedia and Wikimedia Commons contributors. Range maps: BirdLife International and Handbook of the Birds of the World, via the IUCN Red List","tool":"Merlin Sound ID and an interactive web dashboard","label":"","theme":"Senses: Sound","day":11,"link":"https://mvanenter.github.io/garden-birds/","thumb":"Day11_Sound.png","fulls":["Day11_Sound.png"],"workflow":["Ran ten 10-minute Merlin Sound ID counts and compiled the twelve species detected.","Paired each species in the web dashboard with a written rendering of its call, a photo and a world range map."]},
+  "12":{"title":"Aotearoa’s power stations","about":"An interactive map of 136 mapped power stations (11,073 MW), sized by installed capacity and coloured by fuel. Nearly half is hydro, and two thirds of that is in the South Island.","data":"OpenStreetMap contributors (ODbL), with some capacities checked against Wikipedia, Genesis Energy and Contact Energy. Coastline: Natural Earth. Pipeline figures: Electricity Authority","tool":"HTML, CSS and JavaScript","label":"","theme":"Power","day":12,"thumb":"Day12_Power.png","fulls":["Day12_Power.png"],"link":"https://mvanenter.github.io/Day12_Power_V2/","workflow":["Compiled power-station locations and filled in or checked selected capacity values against operator sources.","Built a web map that colours stations by fuel and uses a square-root scale for marker radius so circle area represents installed megawatts."]},
+  "13":{"title":"The Anatomy of a River","about":"A trace from one selected reach in the Ashley / Rakahuri catchment: 239 upstream reaches (148.86 km) and a 78 reach downstream route (65.85 km) to Pegasus Bay.","data":"NIWA REC2 (2018)","tool":"ArcGIS Pro and Python","label":"","theme":"Interactions","day":13,"link":"https://mvanenter.github.io/Day13_Connected_Waters/","thumb":"Day13_Interaction.png","fulls":["Day13_Interaction.png"],"workflow":["Used ArcGIS Pro and Python to read the REC2 reach connectivity and trace the network from one selected reach.","Separated the upstream branches from the downstream path to Pegasus Bay, then measured each result and styled the two directions separately."]},
+  "14":{"title":"The City That Refused to Be Simplified","about":"A Borgesian map of central Christchurch. A 500 by 500 m area drawn in full detail, with 103 buildings, 391 parcels, 1,143 addresses and 65 road sections, beside a generalised version.","data":"LINZ Building Outlines, Primary Parcels, NZ Addresses and Road Sections (2026)","tool":"ArcGIS Pro","label":"","theme":"Borgesian map","day":14,"thumb":"Day14_Borgesian.png","fulls":["Day14_Borgesian.png"],"workflow":["Extracted LINZ buildings, parcels, addresses and road sections around Cathedral Square and counted the features in each layer.","Used ArcGIS Pro to juxtapose the dense layers and the generalised view, showing the details that disappear as the map is simplified."]},
+  "15":{"title":"Inside Out 2: A World of Emotions","about":"The 2024 global release of Inside Out 2, with each country coloured by the emotion that matches its release window, from Joy (12 to 14 June) to Ennui (August onwards). Unofficial map.","data":"Release dates: Box Office Mojo. Boundaries: Natural Earth. Characters © Disney/Pixar","tool":"ArcGIS Pro","label":"","theme":"Inside out","day":15,"thumb":"Day15_InsideOut.png","fulls":["Day15_InsideOut.png"],"workflow":["Prepared a country-level table of 2024 release dates and joined it to Natural Earth boundaries in ArcGIS Pro.","Grouped the dates into release windows and matched them to the film’s emotions for the map colours and legend."]},
+  "16":{"title":"Connected Atlas","about":"An interactive collaborative atlas connecting places and stories across the globe.🗺️ How to join: 1. Visit the map: click on the link below, 2. Click Add your location, 3. Enter your nearest city or town, country, nickname and a greeting in your language and 4. Once approved, your contribution will light up on the world map! No GIS knowledge or coordinates required. Just a little curiosity and a hello! 💚","data":"Community contributions","tool":"Google Forms, Google Sheets, Google Apps Script and Leaflet","label":"","theme":"Collaborative map","day":16,"link":"https://mvanenter.github.io/connected-atlas/","thumb":"Day16_collaborativemap.png","fulls":["Day16_collaborativemap.png"],"workflow":["Collected nearest-city submissions and greetings with Google Forms and Sheets, then used Apps Script to publish approved entries as CSV.","Loaded the CSV in Leaflet and used approximate locations, 10 km circles, glowing markers and clustering to show contributions."]},
+  "17":{"title":"Canterbury in Light and Dark","about":"Canterbury shown twice inside a circle, by day as shaded terrain and by night as lights.","data":"LINZ, NASA Black Marble (2016)","tool":"ArcGIS Pro","label":"","theme":"Light & dark","day":17,"thumb":"Day17_Light&Dark.png","fulls":["Day17_Light&Dark.png"],"workflow":["Made the daytime view from a custom terrain hillshade and the night view from NASA’s 2016 Black Marble lights raster.","Matched the two extents and clipped both views to the same circular frame in ArcGIS Pro so the patterns can be compared."]},
+  "18":{"title":"Nameless waters","about":"Lakes and rivers that Natural Earth holds no name for: 610 of 1,355 lakes, and 185 of 4,224 river and lake centreline features. A blank name means Natural Earth has none, not that the water is nameless.","data":"Natural Earth 1:10m Lakes, and Rivers + Lake Centerlines. Lambert azimuthal equal area, north of 30°N","tool":"ArcGIS Pro","label":"","theme":"NULL","day":18,"thumb":"Day18_Null.png","fulls":["Day18_Null.png"],"workflow":["Selected records with missing names separately in the Natural Earth lake polygons and river and lake centrelines.","Mapped the results in a north-polar Lambert azimuthal equal-area projection and used a graticule and counts to show the geographic and dataset context."]},
+  "20":{"title":"Meteorite Records","about":"Documented meteorites worldwide, grouped into hexagons of about 300 km, with single records shown as dots.","data":"Meteoritical Bulletin Database, NASA Meteorite Landings (historical export)","tool":"ArcGIS Pro","label":"","theme":"Hexagons","day":20,"thumb":"Day20_Hexagon.png","fulls":["Day20_Hexagon.png"],"workflow":["Cleaned the historical meteorite landing records and counted the valid points in a roughly 300 km hexagonal grid.","Styled occupied cells by record count in ArcGIS Pro and used individual dots for single records."]},
+  "21":{"title":"Green Veins and Urban Constellations","about":"Two OpenStreetMap maps of Christchurch. Part 1, The Green Veins of Christchurch, shows green spaces, pedestrian and cycle paths and waterways. Part 2, Urban Constellations, shows street intersections as stars.","data":"© OpenStreetMap contributors. Part 2: OSM road endpoints grouped and classified by count","tool":"ArcGIS Pro","label":"","theme":"OpenStreetMap","day":21,"thumb":"Day21_OSM_Part1.png","fulls":["Day21_OSM_Part1.png","Day21_OSM_Part2.png"],"workflow":["Filtered OpenStreetMap into green spaces, waterways and walking and cycling links for Green Veins.","For Urban Constellations, extracted road endpoints, grouped coincident points and symbolised them by the number of endpoints sharing each location."]},
+  "22":{"title":"Projection in Bloom","about":"The world in the Gingery projection, unfolded like a dahlia with 12 lobes. 15,952 georeferenced GBIF records of the genus Dahlia, aggregated to 1° cells, with 9,941 of them in Mexico. Density reflects reporting effort as well as occurrence.","data":"GBIF. Dahlia photograph: Alabama Extension (CC0)","tool":"ArcGIS Pro and Python","label":"","theme":"Projections","day":22,"thumb":"Day22_Projection.png","fulls":["Day22_Projection.png"],"workflow":["Cleaned and aggregated georeferenced GBIF Dahlia records into 1° cells with Python and ArcGIS Pro.","Arranged the projected world as twelve lobes around the flower’s centre and used a Mexico inset to show the main concentration in more detail."]},
+  "23":{"title":"The Geography of Chocolate","about":"Cocoa bean production by country in 2024, with the cocoa belt between 20°N and 20°S marked. Côte d’Ivoire leads, followed by Indonesia, Ghana, Ecuador, Nigeria and Cameroon.","data":"FAOSTAT, Crops and livestock products (cocoa beans), 2024. Five-class Jenks classification, Robinson projection","tool":"ArcGIS Pro","label":"","theme":"Senses: Taste","day":23,"thumb":"Day23_Sense_Taste.png","fulls":["Day23_Sense_Taste.png"],"workflow":["Filtered FAOSTAT to cocoa bean production in 2024 and joined country totals to the world boundaries.","Classified production into five natural-breaks groups in ArcGIS Pro and overlaid the 20°N to 20°S cocoa belt in a Robinson projection."]},
+  "24":{"title":"Otago by Bike","about":"An animated map of the Cromwell to Waihola cycle trail network in Otago, with an elevation profile, trail stages, and clickable links that show what disconnects when one is removed.","data":"Coastline and Kawarau River: Natural Earth. Cycling lines: © OpenStreetMap contributors (ODbL). Boat line: NZTA TIO NZ Cycle Trail. Elevation: Copernicus DEM GLO-30","tool":"HTML and JavaScript","label":"","theme":"Network","day":24,"thumb":"Day24_Network.png","fulls":["Day24_Network.png"],"link":"https://mvanenter.github.io/Otago_By_Bike/","workflow":["Connected the cycle trail stages and the Roxburgh Gorge boat link, then used Copernicus DEM elevations to build the route profile.","Linked the route animation, stage controls and elevation profile in HTML and JavaScript. Clickable links demonstrate how removing a connection affects the network."]},
+  "25":{"title":"The Bay in a Moth’s Wings","about":"San Francisco Bay’s mapped tidal marsh around 1850 on the left wing, and in 2020 (mirrored) on the right.","data":"","tool":"ArcGIS Pro and Python","label":"","theme":"Is this a map?","day":25,"thumb":"Day25_IsThisAMap.png","fulls":["Day25_IsThisAMap.png"],"workflow":["Prepared the two mapped extents of San Francisco Bay in ArcGIS Pro and used Python to fit them into mirrored moth-wing shapes.","Kept one time slice per wing and added a locator inset to show the source geography."]},
+  "26":{"title":"Lakes of the Rift","about":"Lake Victoria, Lake Tanganyika and Lake Malawi on shaded relief, with the three lakes repeated side by side at a common scale.","data":"Lake outlines: Natural Earth. Elevation: GEBCO 2026. Shaded relief: CIA via ShadedRelief.com","tool":"ArcGIS Pro","label":"","theme":"Water","day":26,"thumb":"Day26_WaterPt2.png","fulls":["Day26_WaterPt2.png"],"workflow":["Combined elevation, shaded relief and lake outlines for the East African overview in ArcGIS Pro.","Set the three lake panels to the same scale so their shapes and sizes can be compared directly."]},
+  "27":{"title":"Iceland: Blender and ArcGIS Pro","about":"The same Iceland data made two ways: a 3D render, Basalt & Ice, and a shaded relief map.","data":"Copernicus DEM, GLIMS glacier outlines","tool":"Blender (left), ArcGIS Pro (right)","label":"","theme":"New tool","day":27,"thumb":"Day27_Iceland_Side_by_Side.png","fulls":["Day27_Iceland_Side_by_Side.png","Day27_NewToolPart1.png","Day27_NewToolPart2.jpg"],"workflow":["Used the same elevation data for both versions. In Blender, displaced a mesh with the DEM and rendered it with an orthographic camera and terrain lighting.","In ArcGIS Pro, combined elevation colour and hillshade, then aligned the two maps side by side for comparison."]},
+  "28":{"title":"An Ocean to Myself","about":"Tristan da Cunha lies alone in the South Atlantic, about 2,800 km from Cape Town, shown with an enlarged view of the island group.","data":"Coastlines: Natural Earth, GSHHG","tool":"ArcGIS Pro","label":"","theme":"Senses: Feeling","day":28,"thumb":"Day28_FeelingAnOceantoMyself.png","fulls":["Day28_FeelingAnOceantoMyself.png"],"workflow":["Mapped Tristan da Cunha in the wider South Atlantic and drew a locator box around the island group.","Linked the box to a separate, larger-scale view of Tristan, Inaccessible and Nightingale islands and added Cape Town as a distance reference."]},
+  "29":{"title":"The Long Way to the City","about":"Modelled travel time to the nearest urban centre in 2015, from an hour or less to over five days.","data":"Weiss et al. (2018), modelled travel time, 2015","tool":"ArcGIS Pro","label":"","theme":"Raster","day":29,"thumb":"Day29_Raster.png","fulls":["Day29_Raster.png"],"workflow":["Loaded the 2015 travel-time raster in ArcGIS Pro and grouped the modelled values into hour and day ranges.","Used a sequential palette and labelled legend to show how estimated access to urban centres changes across the raster."]},
+  "30":{"title":"The Coffee Stain Archipelago","about":"An imaginary archipelago shaped by real coffee stains. After a month of maps and plenty of coffee, it felt right to finish with a map made from both.","tool":"Coffee, paper, pencil and pen","theme":"Pen & paper","day":30,"thumb":"Day30_Coffee_Stain_Archipelago.webp","fulls":["Day30_Coffee_Stain_Archipelago.webp"],"workflow":["Made real coffee stains on paper and used their irregular edges to decide where the islands would go.","Sketched the coastlines and details in pencil, then inked the map and added labels, a legend and a compass rose."]},
+  "x1":{"title":"The Floodplain Has a Calendar","about":"Water recurrence in the Pantanal, Brazil, month by month from 1984 to 2021.","data":"Global Surface Water Explorer (Pekel et al.)","tool":"Google Earth Engine and ArcGIS Pro","label":"Extra · Water","theme":"","day":null,"thumb":"Day26_Water.png","fulls":["Day26_Water.png"],"workflow":["Used Google Earth Engine to select the Pantanal and prepare the twelve monthly recurrence layers from JRC Global Surface Water (1984–2021).","Arranged the exported rasters into a January–December grid with a shared 0–100% recurrence scale in ArcGIS Pro so the same colours are comparable across months."]},
+  "x2":{"title":"The Weight of Water","about":"Bathymetry of the Mariana Trench, with Challenger Deep marked.","data":"GEBCO 2025","tool":"ArcGIS Pro","label":"Extra · Feeling","theme":"","day":null,"thumb":"Day28_Feeling.png","fulls":["Day28_Feeling.png"],"workflow":["Used the 15 arc-second GEBCO bathymetric grid to capture trench detail around Challenger Deep.","Styled depth with a sequential blue ramp in ArcGIS Pro and added a graticule, depth legend and Challenger Deep marker."]},
+  "x3":{"title":"Little Suns of Happiness","about":"How often people in the European Union felt happy in the last four weeks, 2022.","data":"Eurostat, EU-SILC, ilc_pw08","tool":"ArcGIS Pro","label":"Extra · Feeling","theme":"","day":null,"thumb":"Day28_Feeling_Little Suns of Happiness.png","fulls":["Day28_Feeling_Little Suns of Happiness.png"],"workflow":["Prepared the EU-27 happiness values and created anchored label points from XY coordinates in ArcGIS Pro.","Turned the percentages into ringed sun symbols and used callouts where nearby symbols overlapped, including Slovenia, Malta and Cyprus."]},
+  "x4":{"title":"The Faces of Mont Blanc","about":"Which way each slope faces around Mont Blanc, coloured into eight compass directions.","data":"Copernicus DEM GLO-30 (30 m)","tool":"ArcGIS Pro","label":"Extra · Raster","theme":"","day":null,"thumb":"Day29_Raster (2).png","fulls":["Day29_Raster (2).png"],"workflow":["Derived aspect from the Copernicus elevation raster in ArcGIS Pro.","Grouped the slope bearings into eight compass directions and assigned each direction its own colour."]},
+  "x5":{"title":"Sicily, Block by Block","about":"A concept for a Minecraft-style land cover map of Sicily.","data":"","tool":"ArcGIS Pro","label":"Extra · Raster","theme":"","day":null,"thumb":"Sicily, block by block.png","fulls":["Sicily, block by block.png"],"workflow":["Used a block-style treatment in ArcGIS Pro to turn the Sicily land-cover concept into a coarse, pixelated map.","Gave the land-cover categories distinct colours so readers can identify them across the island."]}
+};
+  
+let currentKey=null, visibleKeys=[];
+
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+
+function render(){
+  const grid=document.getElementById("grid");
+  const xgrid=document.getElementById("xgrid");
+  grid.innerHTML="";
+  xgrid.innerHTML="";
+  let made=0;
+  for(let d=1;d<=30;d++){
+    const key=String(d);
+    const m=MAPS[key];
+    const li=document.createElement("li");
+    const theme=THEMES[d-1];
+    if(m && m.thumb){
+      made++;
+      li.innerHTML=`<button class="tile" type="button" data-key="${key}"><span class="shot"><img src="images/${m.thumb}" alt="${esc(m.title)}" loading="lazy"></span><span class="cap"><span class="day">Day ${d} · ${esc(theme)}</span><span class="ttl">${esc(m.title)}</span></span></button>`;
+    }else{
+      li.className="empty";
+      li.innerHTML=`<span class="shot"><span class="num">${d}</span></span><span class="cap"><span class="day">Day ${d} · ${esc(theme)}</span><span class="ttl">${d} November</span></span>`;
+    }
+    grid.appendChild(li);
+  }
+  Object.keys(MAPS).filter(k=>k.startsWith("x")).sort().forEach(k=>{
+    const m=MAPS[k];
+    const li=document.createElement("li");
+    li.innerHTML=`<button class="tile" type="button" data-key="${k}"><span class="shot"><img src="images/${m.thumb}" alt="${esc(m.title)}" loading="lazy"></span><span class="cap"><span class="day">${esc(m.label||"Extra")}</span><span class="ttl">${esc(m.title)}</span></span></button>`;
+    xgrid.appendChild(li);
+  });
+  document.getElementById("count").textContent=`${made} of 30 maps`;
+  updateVisible();
+}
+
+function updateVisible(){
+  visibleKeys=[...document.querySelectorAll(".tile:not(.hidden)")].map(b=>b.dataset.key).filter(Boolean);
+}
+
+function openLightbox(key){
+  const m=MAPS[key];
+  if(!m) return;
+  currentKey=key;
+  document.getElementById("lbt").textContent=m.title;
+  document.getElementById("lbs").textContent=m.day?`Day ${m.day} · ${THEMES[m.day-1]}`:(m.label||"Extra");
+  const imgs=(m.fulls||[m.thumb]).map(src=>`<img src="images/${src}" alt="${esc(m.title)}">`).join("");
+  document.getElementById("lbbody").innerHTML=`<div class="imgs">${imgs}</div><div class="info"><p>${esc(m.about)}</p><dl>${m.data?`<dt>Data</dt><dd>${esc(m.data)}</dd>`:""}${m.tool?`<dt>Made with</dt><dd>${esc(m.tool)}</dd>`:""}${m.workflow?.length?`<dt>How I made it</dt><dd><ol>${m.workflow.map(step=>`<li>${esc(step)}</li>`).join("")}</ol></dd>`:""}${m.link?`<dt>Link</dt><dd><a href="${esc(m.link)}" target="_blank" rel="noopener">${m.link.includes("lnkd.in")?"LinkedIn post":"Open the map"}</a></dd>`:""}</dl></div>`;
+  document.getElementById("lb").showModal();
+  document.getElementById("lbbody").scrollTop=0;
+  const idx=visibleKeys.indexOf(currentKey);
+  document.getElementById("prev").disabled=idx<=0;
+  document.getElementById("next").disabled=idx>=visibleKeys.length-1;
+}
+
+function navigate(dir){
+  const idx=visibleKeys.indexOf(currentKey);
+  const next=visibleKeys[idx+dir];
+  if(next) openLightbox(next);
+}
+
+function applyFilter(type){
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===type));
+  document.querySelectorAll("#grid .tile, #xgrid .tile").forEach(tile=>{
+    const key=tile.dataset.key;
+    const m=MAPS[key];
+    let show=true;
+    if(type==="senses") show=m&&m.theme&&m.theme.startsWith("Senses");
+    else if(type==="christchurch") show=m&&(m.about+m.title).toLowerCase().includes("christchurch");
+    else if(type==="aotearoa") show=m&&/(aotearoa|new zealand|ōtautahi|canterbury|otago|southland)/i.test(m.about+m.title);
+    else if(type==="extras") show=key&&key.startsWith("x");
+    tile.closest("li").classList.toggle("hidden",!show&&type!=="all");
+  });
+  document.querySelectorAll("#grid .empty").forEach(el=>el.classList.toggle("hidden",type!=="all"));
+  document.getElementById("extras").classList.toggle("hidden", type!=="all" && type!=="extras");
+  updateVisible();
+}
+
+const root=document.documentElement;
+const modeBtn=document.getElementById("mode");
+function setTheme(dark){
+  root.dataset.theme=dark?"dark":"light";
+  modeBtn.textContent=dark?"Light mode":"Dark mode";
+  localStorage.setItem("theme",dark?"dark":"light");
+}
+modeBtn.onclick=()=>setTheme(root.dataset.theme!=="dark");
+if(localStorage.getItem("theme")==="dark"||(!localStorage.getItem("theme")&&window.matchMedia("(prefers-color-scheme: dark)").matches)) setTheme(true);
+
+document.querySelector("main").addEventListener("click",e=>{
+  const b=e.target.closest(".tile");
+  if(b&&b.dataset.key) openLightbox(b.dataset.key);
+});
+document.getElementById("filters").addEventListener("click",e=>{
+  const btn=e.target.closest(".filter");
+  if(btn) applyFilter(btn.dataset.filter);
+});
+document.getElementById("close").onclick=()=>document.getElementById("lb").close();
+document.getElementById("prev").onclick=()=>navigate(-1);
+document.getElementById("next").onclick=()=>navigate(1);
+document.getElementById("lb").addEventListener("click",e=>{if(e.target===e.currentTarget) e.currentTarget.close();});
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("lb").open) return;
+  if(e.key==="ArrowLeft") navigate(-1);
+  if(e.key==="ArrowRight") navigate(1);
+  if(e.key==="Escape") document.getElementById("lb").close();
+});
+
+render();
+</script>
+</body>
+</html>
